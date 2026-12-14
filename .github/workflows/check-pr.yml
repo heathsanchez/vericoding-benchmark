@@ -1,0 +1,30 @@
+name: Recheck the 21 changed Lean specifications
+on:
+  push:
+    branches: [test/index-bounds-dec14]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 851be23fbc254a89f207a4779f68a1730e1efc60
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check each changed specification with Lean 4.36
+        run: |
+          base=387cd69996792d452ead7b0460f36ee4c5cdd148
+          git diff --check "$base" HEAD
+          git diff --name-only "$base" HEAD > /tmp/changed
+          test "$(wc -l </tmp/changed)" = 21
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          while read -r path; do
+            [[ "$path" =~ ^specs/LT[0-9]+_specs.lean$ ]]
+            lean "$path"
+          done < /tmp/changed
+          echo '21 changed specifications passed'

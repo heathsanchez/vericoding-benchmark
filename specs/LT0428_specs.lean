@@ -51,7 +51,7 @@ theorem hermevander2d_spec {n : Nat} (x y : Vector Float n) (x_deg y_deg : Nat) 
                            _ = (i.val + 1) * (y_deg + 1) := by
                              rw [Nat.succ_mul]
                            _ ≤ (x_deg + 1) * (y_deg + 1) := by
-                             exact Nat.mul_le_mul_right _ i.isLt⟩ = 
+                             exact Nat.mul_le_mul_right _ i.isLt⟩ =
                      (coeff_matrix.get i).get j) ∧
                    -- Matrix-vector multiplication gives polynomial evaluation
                    ∀ point_idx : Fin n,

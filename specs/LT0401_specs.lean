@@ -54,7 +54,7 @@ theorem chebvander2d_spec {n : Nat} (x y : Vector Float n) (xdeg ydeg : Nat) :
                           _ = (i.val + 1) * (ydeg + 1) := by
                             rw [Nat.succ_mul]
                           _ ≤ (xdeg + 1) * (ydeg + 1) := by
-                            exact Nat.mul_le_mul_right _ i.isLt⟩ = 
+                            exact Nat.mul_le_mul_right _ i.isLt⟩ =
                   (chebyshevT i.val (x.get k)) * (chebyshevT j.val (y.get k))⌝⦄ := by
   sorry
 -- </vc-preamble>

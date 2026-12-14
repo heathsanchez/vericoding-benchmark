@@ -41,7 +41,7 @@ theorem histogram2d_spec {n : Nat} {nbins : Nat} (x y : Vector Float n) (bins : 
                    let x_val := x.get k
                    let y_val := y.get k
                    let x_left := x_edges.get ⟨i, by exact Nat.lt_trans i.isLt (Nat.lt_succ_self nbins)⟩
-                   let x_right := x_edges.get ⟨i + 1, by exact Nat.succ_lt_succ i.isLt⟩  
+                   let x_right := x_edges.get ⟨i + 1, by exact Nat.succ_lt_succ i.isLt⟩
                    let y_left := y_edges.get ⟨j, by exact Nat.lt_trans j.isLt (Nat.lt_succ_self nbins)⟩
                    let y_right := y_edges.get ⟨j + 1, by exact Nat.succ_lt_succ j.isLt⟩
                    (x_left ≤ x_val ∧ x_val < x_right ∧ y_left ≤ y_val ∧ y_val < y_right) ∨
